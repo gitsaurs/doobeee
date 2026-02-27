@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Dashboard — DooBeee</title>
+  <meta name="robots" content="noindex" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bee: { yellow: '#F5C518', gold: '#E8A800', dark: '#1A1A2E', navy: '#16213E', ink: '#0F3460', soft: '#FFF8E7', green: '#00C896', coral: '#FF6B6B', accent: '#00D2FF' }
+          },
+          fontFamily: { display: ['Syne', 'sans-serif'], body: ['DM Sans', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'DM Sans', sans-serif; background: #F8F8F5; }
+    .font-display { font-family: 'Syne', sans-serif; }
+    ::-webkit-scrollbar { width: 4px; } ::-webkit-scrollbar-thumb { background: #F5C518; border-radius: 2px; }
+    .sidebar-link { transition: all 0.2s; border-radius: 14px; }
+    .sidebar-link:hover, .sidebar-link.active { background: linear-gradient(135deg, #F5C518, #E8A800); color: #1A1A2E !important; }
+    .card-hover { transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+    .status-chip { border-radius: 50px; padding: 4px 12px; font-size: 0.75rem; font-weight: 700; }
+    .btn-bee { background: linear-gradient(135deg, #F5C518, #E8A800); color: #1A1A2E; font-weight: 700; font-family: 'Syne', sans-serif; border-radius: 12px; padding: 10px 20px; font-size: 0.875rem; border: none; cursor: pointer; transition: all 0.3s; }
+    .btn-bee:hover { transform: scale(1.03); box-shadow: 0 8px 20px rgba(245,197,24,0.35); }
+    .input-f { width: 100%; padding: 10px 14px; border: 2px solid #e2e8f0; border-radius: 12px; font-family: 'DM Sans'; font-size: 0.9rem; transition: border-color 0.2s; }
+    .input-f:focus { outline: none; border-color: #F5C518; }
+    .tab-btn { padding: 8px 20px; border-radius: 10px; font-weight: 600; transition: all 0.2s; font-size: 0.875rem; cursor: pointer; }
+    .tab-btn.active { background: #1A1A2E; color: white; }
+    .tab-btn:not(.active) { color: #6b7280; }
+    .coin-spin { animation: spin 10s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .modal-bd { position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(8px); z-index: 5000; display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-bd.open { display: flex; }
+    .progress-bar { height: 6px; background: #e2e8f0; border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #F5C518, #E8A800); border-radius: 3px; transition: width 0.5s ease; }
+    .mobile-sidebar { transform: translateX(-100%); transition: transform 0.3s ease; }
+    .mobile-sidebar.open { transform: translateX(0); }
+  </style>
+</head>
+<body>
+
+<!-- MOBILE SIDEBAR OVERLAY -->
+<div id="sidebar-overlay" class="fixed inset-0 bg-black/40 z-[2998] hidden lg:hidden" onclick="closeSidebar()"></div>
+
+<!-- SIDEBAR -->
+<aside class="mobile-sidebar lg:translate-x-0 fixed left-0 top-0 h-full w-64 bg-bee-dark flex flex-col z-[2999] transition-transform" id="sidebar">
+  <div class="p-6 border-b border-white/10">
+    <a href="../index.html" class="flex items-center gap-2">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-bee-yellow to-bee-gold flex items-center justify-center">
+        <span class="text-bee-dark font-display font-black">D</span>
+      </div>
+      <span class="font-display font-black text-xl text-white">Doo<span class="text-bee-yellow">Beee</span></span>
+    </a>
+  </div>
+
+  <div class="flex-1 overflow-y-auto p-4 space-y-1">
+    <button class="sidebar-link active w-full flex items-center gap-3 px-4 py-3 text-bee-dark font-medium text-sm" onclick="showSection('home')">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      Dashboard
+    </button>
+    <button class="sidebar-link w-full flex items-center gap-3 px-4 py-3 text-white/70 font-medium text-sm" onclick="showSection('new-order')">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+      New Order
+    </button>
+    <button class="sidebar-link w-full flex items-center gap-3 px-4 py-3 text-white/70 font-medium text-sm" onclick="showSection('orders')">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+      My Orders
+    </button>
+    <button class="sidebar-link w-full flex items-center gap-3 px-4 py-3 text-white/70 font-medium text-sm" onclick="showSection('track')">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      Track Order
+    </button>
+    <button class="sidebar-link w-full flex items-center gap-3 px-4 py-3 text-white/70 font-medium text-sm" onclick="showSection('rewards')">
+      <span class="text-xl">🐝</span>
+      Bee Coins
+    </button>
+    <button class="sidebar-link w-full flex items-center gap-3 px-4 py-3 text-white/70 font-medium text-sm" onclick="showSection('addresses')">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      My Addresses
+    </button>
+    <button class="sidebar-link w-full flex items-center gap-3 px-4 py-3 text-white/70 font-medium text-sm" onclick="showSection('profile')">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+      Profile
+    </button>
+  </div>
+
+  <div class="p-4 border-t border-white/10">
+    <button onclick="logoutUser()" class="w-full flex items-center gap-3 px-4 py-3 text-white/50 hover:text-white/80 transition-colors text-sm">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+      Logout
+    </button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="lg:ml-64 min-h-screen">
+  <!-- Top bar -->
+  <header class="bg-white border-b border-gray-100 px-6 py-4 flex items-center justify-between sticky top-0 z-10">
+    <div class="flex items-center gap-4">
+      <button class="lg:hidden text-gray-600" onclick="openSidebar()">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <h1 class="font-display font-black text-xl text-bee-dark" id="page-title">Dashboard</h1>
+    </div>
+    <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2 bg-bee-yellow/10 border border-bee-yellow/20 rounded-xl px-3 py-2">
+        <span class="text-lg">🐝</span>
+        <span class="font-display font-black text-bee-dark text-sm" id="coins-display">50</span>
+        <span class="text-gray-400 text-xs">coins</span>
+      </div>
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-bee-yellow to-bee-gold flex items-center justify-center cursor-pointer" onclick="showSection('profile')">
+        <span class="text-bee-dark font-black text-sm" id="avatar-text">U</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTIONS -->
+  <div class="p-6">
+
+    <!-- HOME SECTION -->
+    <div id="sec-home">
+      <div class="mb-6">
+        <h2 class="font-display font-black text-2xl text-bee-dark mb-1">Good morning, <span id="user-greet">there</span>! 🐝</h2>
+        <p class="text-gray-400 text-sm">Here's what's happening with your laundry today.</p>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="card-hover bg-white rounded-2xl p-5 border border-gray-100">
+          <p class="text-gray-400 text-xs mb-1">Total Orders</p>
+          <p class="font-display font-black text-2xl text-bee-dark" id="stat-orders">0</p>
+          <p class="text-bee-green text-xs mt-1">All time</p>
+        </div>
+        <div class="card-hover bg-white rounded-2xl p-5 border border-gray-100">
+          <p class="text-gray-400 text-xs mb-1">Active Orders</p>
+          <p class="font-display font-black text-2xl text-bee-yellow" id="stat-active">0</p>
+          <p class="text-gray-400 text-xs mt-1">In progress</p>
+        </div>
+        <div class="card-hover bg-white rounded-2xl p-5 border border-gray-100">
+          <p class="text-gray-400 text-xs mb-1">Bee Coins</p>
+          <p class="font-display font-black text-2xl text-bee-gold" id="stat-coins">50</p>
+          <p class="text-gray-400 text-xs mt-1">Redeemable</p>
+        </div>
+        <div class="card-hover bg-white rounded-2xl p-5 border border-gray-100">
+          <p class="text-gray-400 text-xs mb-1">Total Spent</p>
+          <p class="font-display font-black text-2xl text-bee-ink" id="stat-spent">₹0</p>
+          <p class="text-gray-400 text-xs mt-1">Lifetime value</p>
+        </div>
+      </div>
+
+      <!-- CTA Banner -->
+      <div class="bg-gradient-to-r from-bee-dark to-bee-ink rounded-2xl p-6 mb-8 flex items-center justify-between overflow-hidden relative">
+        <div class="relative z-10">
+          <p class="text-white/60 text-sm mb-1">Ready to schedule?</p>
+          <p class="font-display font-black text-xl text-white mb-3">New Pickup Available</p>
+          <button onclick="showSection('new-order')" class="btn-bee">Schedule Pickup →</button>
+        </div>
+        <div class="text-7xl opacity-10 absolute right-6">🧺</div>
+      </div>
+
+      <!-- Recent Orders -->
+      <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden">
+        <div class="flex items-center justify-between p-5 border-b border-gray-50">
+          <h3 class="font-display font-bold text-bee-dark">Recent Orders</h3>
+          <button onclick="showSection('orders')" class="text-bee-yellow text-sm font-medium hover:underline">View All →</button>
+        </div>
+        <div id="recent-orders-list" class="divide-y divide-gray-50">
+          <div class="p-5 text-center text-gray-400 text-sm py-10">
+            <p class="text-3xl mb-2">🧺</p>
+            No orders yet. Schedule your first pickup!
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NEW ORDER SECTION -->
+    <div id="sec-new-order" class="hidden">
+      <div class="max-w-2xl mx-auto">
+        <h2 class="font-display font-black text-2xl text-bee-dark mb-6">Schedule a Pickup</h2>
+
+        <!-- Steps indicator -->
+        <div class="flex items-center gap-2 mb-8">
+          <div class="flex items-center gap-2" id="step-1-ind">
+            <div class="w-8 h-8 rounded-full bg-bee-yellow flex items-center justify-center font-display font-bold text-bee-dark text-sm">1</div>
+            <span class="text-sm font-medium text-bee-dark hidden sm:block">Services</span>
+          </div>
+          <div class="flex-1 h-0.5 bg-gray-200" id="line-1"></div>
+          <div class="flex items-center gap-2" id="step-2-ind">
+            <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center font-display font-bold text-gray-400 text-sm">2</div>
+            <span class="text-sm font-medium text-gray-400 hidden sm:block">Schedule</span>
+          </div>
+          <div class="flex-1 h-0.5 bg-gray-200" id="line-2"></div>
+          <div class="flex items-center gap-2" id="step-3-ind">
+            <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center font-display font-bold text-gray-400 text-sm">3</div>
+            <span class="text-sm font-medium text-gray-400 hidden sm:block">Confirm</span>
+          </div>
+        </div>
+
+        <!-- STEP 1: Services -->
+        <div id="order-step-1">
+          <h3 class="font-display font-bold text-lg text-bee-dark mb-4">Select Services</h3>
+          <div class="grid grid-cols-2 gap-3 mb-6">
+            <div class="service-sel p-4 bg-white rounded-2xl border-2 border-gray-100 cursor-pointer hover:border-bee-yellow transition-all" onclick="toggleService(this, 'Regular Wash', 15)" data-selected="false">
+              <div class="text-2xl mb-2">🫧</div>
+              <p class="font-display font-bold text-sm text-bee-dark">Regular Wash</p>
+              <p class="text-gray-400 text-xs mt-0.5">₹15/piece</p>
+            </div>
+            <div class="service-sel p-4 bg-white rounded-2xl border-2 border-gray-100 cursor-pointer hover:border-bee-yellow transition-all" onclick="toggleService(this, 'Premium Wash', 30)" data-selected="false">
+              <div class="text-2xl mb-2">🧺</div>
+              <p class="font-display font-bold text-sm text-bee-dark">Premium Wash</p>
+              <p class="text-gray-400 text-xs mt-0.5">₹30/piece</p>
+            </div>
+            <div class="service-sel p-4 bg-white rounded-2xl border-2 border-gray-100 cursor-pointer hover:border-bee-yellow transition-all" onclick="toggleService(this, 'Ironing Only', 10)" data-selected="false">
+              <div class="text-2xl mb-2">👔</div>
+              <p class="font-display font-bold text-sm text-bee-dark">Ironing Only</p>
+              <p class="text-gray-400 text-xs mt-0.5">₹10/piece</p>
+            </div>
+            <div class="service-sel p-4 bg-white rounded-2xl border-2 border-gray-100 cursor-pointer hover:border-bee-yellow transition-all" onclick="toggleService(this, 'SOS Express', 50)" data-selected="false">
+              <div class="text-2xl mb-2">⚡</div>
+              <p class="font-display font-bold text-sm text-bee-dark">SOS Express</p>
+              <p class="text-gray-400 text-xs mt-0.5">₹50/piece</p>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label class="text-sm font-medium text-bee-dark mb-2 block">Number of pieces</label>
+            <input type="number" id="pieces-count" min="1" max="100" placeholder="e.g. 5" class="input-f" value="1" />
+          </div>
+          <div class="mb-4">
+            <label class="text-sm font-medium text-bee-dark mb-2 block">Special instructions (optional)</label>
+            <textarea id="special-notes" rows="3" placeholder="e.g. White shirts only, avoid hot wash..." class="input-f resize-none"></textarea>
+          </div>
+
+          <!-- Price preview -->
+          <div class="bg-bee-soft rounded-2xl p-4 mb-6 border border-amber-100">
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-600">Estimated total</span>
+              <span class="font-display font-black text-xl text-bee-dark" id="est-price">₹0</span>
+            </div>
+          </div>
+
+          <button onclick="goStep(2)" class="btn-bee w-full py-3 rounded-xl">Continue →</button>
+        </div>
+
+        <!-- STEP 2: Schedule -->
+        <div id="order-step-2" class="hidden">
+          <h3 class="font-display font-bold text-lg text-bee-dark mb-4">Pick a Slot</h3>
+
+          <div class="mb-4">
+            <label class="text-sm font-medium text-bee-dark mb-2 block">Pickup Date</label>
+            <input type="date" id="pickup-date" class="input-f" />
+          </div>
+
+          <div class="mb-4">
+            <label class="text-sm font-medium text-bee-dark mb-2 block">Pickup Time</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button class="slot-btn py-2 px-3 rounded-xl border-2 border-gray-200 text-sm font-medium hover:border-bee-yellow transition-all" onclick="selectSlot(this, '8-10 AM')">8–10 AM</button>
+              <button class="slot-btn py-2 px-3 rounded-xl border-2 border-gray-200 text-sm font-medium hover:border-bee-yellow transition-all" onclick="selectSlot(this, '10-12 PM')">10–12 PM</button>
+              <button class="slot-btn py-2 px-3 rounded-xl border-2 border-gray-200 text-sm font-medium hover:border-bee-yellow transition-all" onclick="selectSlot(this, '12-2 PM')">12–2 PM</button>
+              <button class="slot-btn py-2 px-3 rounded-xl border-2 border-gray-200 text-sm font-medium hover:border-bee-yellow transition-all" onclick="selectSlot(this, '2-4 PM')">2–4 PM</button>
+              <button class="slot-btn py-2 px-3 rounded-xl border-2 border-gray-200 text-sm font-medium hover:border-bee-yellow transition-all" onclick="selectSlot(this, '4-6 PM')">4–6 PM</button>
+              <button class="slot-btn py-2 px-3 rounded-xl border-2 border-gray-200 text-sm font-medium hover:border-bee-yellow transition-all" onclick="selectSlot(this, '6-8 PM')">6–8 PM</button>
+            </div>
+          </div>
+
+          <div class="mb-6">
+            <label class="text-sm font-medium text-bee-dark mb-2 block">Pickup Address</label>
+            <textarea id="pickup-address" rows="3" placeholder="Enter your full address..." class="input-f resize-none"></textarea>
+          </div>
+
+          <div class="flex gap-3">
+            <button onclick="goStep(1)" class="flex-1 py-3 rounded-xl border-2 border-gray-200 font-medium text-gray-600 hover:bg-gray-50 transition-all">← Back</button>
+            <button onclick="goStep(3)" class="flex-1 btn-bee py-3 rounded-xl">Review Order →</button>
+          </div>
+        </div>
+
+        <!-- STEP 3: Confirm -->
+        <div id="order-step-3" class="hidden">
+          <h3 class="font-display font-bold text-lg text-bee-dark mb-4">Order Summary</h3>
+          <div class="bg-white rounded-2xl border border-gray-100 p-5 mb-6 space-y-3" id="order-summary">
+          </div>
+          <div class="flex gap-3">
+            <button onclick="goStep(2)" class="flex-1 py-3 rounded-xl border-2 border-gray-200 font-medium text-gray-600 hover:bg-gray-50 transition-all">← Back</button>
+            <button onclick="placeOrder()" class="flex-1 btn-bee py-3 rounded-xl">Place Order 🐝</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ORDERS SECTION -->
+    <div id="sec-orders" class="hidden">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="font-display font-black text-2xl text-bee-dark">My Orders</h2>
+        <div class="flex gap-2">
+          <button class="tab-btn active" onclick="filterOrders('all', this)">All</button>
+          <button class="tab-btn" onclick="filterOrders('active', this)">Active</button>
+          <button class="tab-btn" onclick="filterOrders('completed', this)">Done</button>
+        </div>
+      </div>
+      <div id="orders-list" class="space-y-4">
+        <div class="bg-white rounded-2xl p-8 text-center text-gray-400 border border-gray-100">
+          <p class="text-4xl mb-3">📦</p>
+          <p>No orders found. Place your first order!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRACK SECTION -->
+    <div id="sec-track" class="hidden">
+      <h2 class="font-display font-black text-2xl text-bee-dark mb-6">Track Your Order</h2>
+      <div class="max-w-2xl">
+        <div class="flex gap-3 mb-6">
+          <input type="text" id="track-id-input" placeholder="Order ID" class="input-f flex-1" />
+          <button onclick="trackSingleOrder()" class="btn-bee px-5 py-2 rounded-xl">Track</button>
+        </div>
+        <div id="track-result" class="bg-white rounded-2xl border border-gray-100 p-6 hidden">
+          <!-- populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- REWARDS SECTION -->
+    <div id="sec-rewards" class="hidden">
+      <h2 class="font-display font-black text-2xl text-bee-dark mb-6">🐝 Bee Coins</h2>
+      <div class="max-w-2xl">
+        <div class="bg-gradient-to-br from-bee-dark to-bee-ink rounded-2xl p-6 mb-6 text-center">
+          <div class="w-20 h-20 bg-bee-yellow rounded-full flex items-center justify-center mx-auto mb-3 coin-spin">
+            <span class="font-display font-black text-3xl text-bee-dark">🐝</span>
+          </div>
+          <p class="text-white/60 text-sm mb-1">Your Balance</p>
+          <p class="font-display font-black text-5xl text-bee-yellow" id="coins-big">50</p>
+          <p class="text-white/40 text-sm">Bee Coins</p>
+          <p class="text-white/50 text-xs mt-2">100 coins = ₹20 discount</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 mb-6">
+          <div class="bg-white rounded-2xl p-4 border border-gray-100">
+            <p class="text-gray-400 text-xs mb-1">Total Earned</p>
+            <p class="font-display font-black text-xl text-bee-dark" id="coins-earned">50</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-gray-100">
+            <p class="text-gray-400 text-xs mb-1">Total Redeemed</p>
+            <p class="font-display font-black text-xl text-bee-dark">0</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden">
+          <div class="p-4 border-b border-gray-50">
+            <h3 class="font-display font-bold text-bee-dark">How to Earn More</h3>
+          </div>
+          <div class="p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <span class="text-xl">📦</span>
+                <div>
+                  <p class="text-sm font-medium text-bee-dark">Place an order</p>
+                  <p class="text-xs text-gray-400">1 coin per ₹10 spent</p>
+                </div>
+              </div>
+              <span class="text-bee-yellow font-bold text-sm">Auto</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <span class="text-xl">⭐</span>
+                <div>
+                  <p class="text-sm font-medium text-bee-dark">Rate your order</p>
+                  <p class="text-xs text-gray-400">After delivery</p>
+                </div>
+              </div>
+              <span class="text-bee-yellow font-bold text-sm">+5 coins</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <span class="text-xl">♻️</span>
+                <div>
+                  <p class="text-sm font-medium text-bee-dark">Choose Eco Wash</p>
+                  <p class="text-xs text-gray-400">Per eco-wash order</p>
+                </div>
+              </div>
+              <span class="text-bee-yellow font-bold text-sm">+10 coins</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <span class="text-xl">👥</span>
+                <div>
+                  <p class="text-sm font-medium text-bee-dark">Refer a friend</p>
+                  <p class="text-xs text-gray-400">When they place first order</p>
+                </div>
+              </div>
+              <span class="text-bee-yellow font-bold text-sm">+50 coins</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADDRESSES SECTION -->
+    <div id="sec-addresses" class="hidden">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="font-display font-black text-2xl text-bee-dark">My Addresses</h2>
+        <button onclick="openAddressModal()" class="btn-bee px-4 py-2 rounded-xl text-sm">+ Add Address</button>
+      </div>
+      <div id="addresses-list" class="grid md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-2xl border-2 border-dashed border-gray-200 p-8 text-center text-gray-400 cursor-pointer hover:border-bee-yellow transition-colors" onclick="openAddressModal()">
+          <p class="text-3xl mb-2">+</p>
+          <p class="text-sm">Add your first address</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFILE SECTION -->
+    <div id="sec-profile" class="hidden">
+      <h2 class="font-display font-black text-2xl text-bee-dark mb-6">My Profile</h2>
+      <div class="max-w-xl">
+        <div class="bg-white rounded-2xl border border-gray-100 p-6 mb-4">
+          <div class="flex items-center gap-4 mb-6">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-bee-yellow to-bee-gold flex items-center justify-center">
+              <span class="font-display font-black text-2xl text-bee-dark" id="profile-initial">U</span>
+            </div>
+            <div>
+              <p class="font-display font-bold text-lg text-bee-dark" id="profile-name">Loading...</p>
+              <p class="text-gray-400 text-sm" id="profile-email">—</p>
+            </div>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <label class="text-xs font-medium text-gray-400 mb-1 block">Full Name</label>
+              <input type="text" id="edit-name" class="input-f" placeholder="Your name" />
+            </div>
+            <div>
+              <label class="text-xs font-medium text-gray-400 mb-1 block">Phone</label>
+              <input type="tel" id="edit-phone" class="input-f" placeholder="Phone number" />
+            </div>
+            <div>
+              <label class="text-xs font-medium text-gray-400 mb-1 block">Email (read-only)</label>
+              <input type="email" id="edit-email-ro" class="input-f opacity-60" readonly />
+            </div>
+          </div>
+          <button onclick="updateProfile()" class="btn-bee w-full py-3 rounded-xl mt-5">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ADDRESS MODAL -->
+<div class="modal-bd" id="address-modal">
+  <div class="bg-white rounded-2xl p-6 w-full max-w-md">
+    <h3 class="font-display font-bold text-lg text-bee-dark mb-4">Add Address</h3>
+    <div class="space-y-3 mb-5">
+      <input type="text" id="addr-label" placeholder="Label (Home / Office / Hostel)" class="input-f" />
+      <input type="text" id="addr-line1" placeholder="Door No, Street" class="input-f" />
+      <input type="text" id="addr-area" placeholder="Area / Locality" class="input-f" />
+      <input type="text" id="addr-city" placeholder="City" class="input-f" value="Coimbatore" />
+      <input type="text" id="addr-pincode" placeholder="Pincode" class="input-f" />
+    </div>
+    <div class="flex gap-3">
+      <button onclick="closeAddressModal()" class="flex-1 py-2.5 rounded-xl border-2 border-gray-200 text-gray-600 font-medium hover:bg-gray-50 transition-all">Cancel</button>
+      <button onclick="saveAddress()" class="flex-1 btn-bee py-2.5 rounded-xl">Save Address</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="fixed bottom-6 right-6 z-[9999] transform translate-x-full transition-transform duration-300">
+  <div class="bg-bee-dark text-white px-5 py-3 rounded-xl shadow-xl flex items-center gap-2 border border-white/10">
+    <span id="toast-icon">✓</span>
+    <p id="toast-text" class="text-sm font-medium"></p>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+  import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+  import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, query, where, orderBy, onSnapshot, serverTimestamp, getDoc, setDoc, arrayUnion } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "doobee-app.firebaseapp.com",
+    projectId: "doobee-app",
+    storageBucket: "doobee-app.appspot.com",
+    messagingSenderId: "YOUR_SENDER_ID",
+    appId: "YOUR_APP_ID"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  let currentUser = null;
+  let userData = null;
+  let allOrders = [];
+  let selectedServices = [];
+  let selectedSlot = '';
+
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) { window.location.href = '../index.html'; return; }
+    currentUser = user;
+    const snap = await getDoc(doc(db, 'users', user.uid));
+    if (snap.exists()) {
+      userData = snap.data();
+      initDashboard();
+    }
+  });
+
+  function initDashboard() {
+    document.getElementById('user-greet').textContent = userData.name?.split(' ')[0] || 'Friend';
+    document.getElementById('avatar-text').textContent = (userData.name?.[0] || 'U').toUpperCase();
+    document.getElementById('coins-display').textContent = userData.beeCoins || 0;
+    document.getElementById('stat-coins').textContent = userData.beeCoins || 0;
+    document.getElementById('coins-big').textContent = userData.beeCoins || 0;
+    document.getElementById('coins-earned').textContent = userData.beeCoins || 0;
+    document.getElementById('profile-name').textContent = userData.name || '';
+    document.getElementById('profile-email').textContent = userData.email || '';
+    document.getElementById('profile-initial').textContent = (userData.name?.[0] || 'U').toUpperCase();
+    document.getElementById('edit-name').value = userData.name || '';
+    document.getElementById('edit-phone').value = userData.phone || '';
+    document.getElementById('edit-email-ro').value = userData.email || '';
+
+    // Load orders
+    const q = query(collection(db, 'orders'), where('userId', '==', currentUser.uid), orderBy('createdAt', 'desc'));
+    onSnapshot(q, (snap) => {
+      allOrders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderOrders(allOrders);
+      renderRecentOrders(allOrders.slice(0, 3));
+      const active = allOrders.filter(o => !['delivered', 'cancelled'].includes(o.status));
+      document.getElementById('stat-orders').textContent = allOrders.length;
+      document.getElementById('stat-active').textContent = active.length;
+      const spent = allOrders.filter(o => o.status === 'delivered').reduce((a, b) => a + (b.totalPrice || 0), 0);
+      document.getElementById('stat-spent').textContent = '₹' + spent;
+    });
+
+    // Load addresses
+    renderAddresses(userData.addresses || []);
+
+    // Set min date for pickup
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('pickup-date').min = today;
+    document.getElementById('pickup-date').value = today;
+  }
+
+  function renderOrders(orders) {
+    const list = document.getElementById('orders-list');
+    if (!orders.length) {
+      list.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-gray-400 border border-gray-100"><p class="text-4xl mb-3">📦</p><p>No orders found.</p></div>`;
+      return;
+    }
+    list.innerHTML = orders.map(o => orderCard(o)).join('');
+  }
+
+  function renderRecentOrders(orders) {
+    const list = document.getElementById('recent-orders-list');
+    if (!orders.length) return;
+    list.innerHTML = orders.map(o => `
+      <div class="flex items-center justify-between p-4 hover:bg-gray-50 transition-colors cursor-pointer" onclick="showSection('orders')">
+        <div>
+          <p class="font-medium text-bee-dark text-sm">#${o.id.slice(-6).toUpperCase()}</p>
+          <p class="text-gray-400 text-xs">${o.services?.join(', ') || '—'} · ${o.pieces || 0} pcs</p>
+        </div>
+        <div class="text-right">
+          <p class="font-display font-bold text-bee-dark text-sm">₹${o.totalPrice || 0}</p>
+          <span class="status-chip ${statusColor(o.status)}">${statusLabel(o.status)}</span>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function orderCard(o) {
+    return `
+      <div class="bg-white rounded-2xl border border-gray-100 p-5 card-hover">
+        <div class="flex items-start justify-between mb-3">
+          <div>
+            <p class="font-display font-bold text-bee-dark">#${o.id.slice(-6).toUpperCase()}</p>
+            <p class="text-gray-400 text-xs">${o.date || ''} · ${o.slot || ''}</p>
+          </div>
+          <span class="status-chip ${statusColor(o.status)}">${statusLabel(o.status)}</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm text-gray-600">${o.services?.join(', ') || '—'}</p>
+            <p class="text-xs text-gray-400">${o.pieces || 0} pieces</p>
+          </div>
+          <p class="font-display font-black text-lg text-bee-dark">₹${o.totalPrice || 0}</p>
+        </div>
+        ${o.status === 'delivered' ? `
+          <div class="mt-3 pt-3 border-t border-gray-50 flex justify-end">
+            <button onclick="rateOrder('${o.id}')" class="text-bee-yellow text-sm font-medium hover:underline">Rate this order ★</button>
+          </div>` : ''}
+      </div>
+    `;
+  }
+
+  function statusColor(s) {
+    return {
+      pending: 'bg-gray-100 text-gray-600',
+      confirmed: 'bg-blue-100 text-blue-600',
+      pickedup: 'bg-yellow-100 text-yellow-600',
+      washing: 'bg-blue-100 text-blue-600',
+      ironing: 'bg-purple-100 text-purple-600',
+      'out-for-delivery': 'bg-orange-100 text-orange-600',
+      delivered: 'bg-green-100 text-green-600',
+      cancelled: 'bg-red-100 text-red-600',
+    }[s] || 'bg-gray-100 text-gray-600';
+  }
+  function statusLabel(s) {
+    return { pending:'Pending', confirmed:'Confirmed', pickedup:'Picked Up', washing:'Washing', ironing:'Ironing', 'out-for-delivery':'On the Way', delivered:'Delivered', cancelled:'Cancelled' }[s] || s;
+  }
+
+  function renderAddresses(addrs) {
+    const list = document.getElementById('addresses-list');
+    let html = addrs.map((a, i) => `
+      <div class="bg-white rounded-2xl border border-gray-100 p-5 relative">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-xl">${a.label === 'Home' ? '🏠' : a.label === 'Office' ? '🏢' : '🏫'}</span>
+          <span class="font-display font-bold text-bee-dark">${a.label}</span>
+        </div>
+        <p class="text-gray-500 text-sm">${a.line1}, ${a.area}</p>
+        <p class="text-gray-400 text-xs">${a.city} — ${a.pincode}</p>
+        <button onclick="deleteAddress(${i})" class="absolute top-4 right-4 text-gray-300 hover:text-red-400 transition-colors text-xs">✕</button>
+      </div>
+    `).join('');
+    html += `<div class="bg-white rounded-2xl border-2 border-dashed border-gray-200 p-8 text-center text-gray-400 cursor-pointer hover:border-bee-yellow transition-colors" onclick="openAddressModal()"><p class="text-3xl mb-2">+</p><p class="text-sm">Add Address</p></div>`;
+    list.innerHTML = html;
+  }
+
+  // Global fns
+  window.showSection = function(id) {
+    ['home','new-order','orders','track','rewards','addresses','profile'].forEach(s => {
+      document.getElementById('sec-'+s).classList.add('hidden');
+    });
+    document.getElementById('sec-'+id).classList.remove('hidden');
+    document.getElementById('page-title').textContent = {
+      home:'Dashboard','new-order':'New Order',orders:'My Orders',track:'Track Order',
+      rewards:'Bee Coins',addresses:'My Addresses',profile:'Profile'
+    }[id] || '';
+    document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+    document.querySelectorAll('.sidebar-link').forEach(l => {
+      if(l.textContent.trim().toLowerCase().includes(id.replace('-', ' '))) l.classList.add('active');
+    });
+    closeSidebar();
+  };
+
+  window.openSidebar = () => {
+    document.getElementById('sidebar').classList.add('open');
+    document.getElementById('sidebar-overlay').classList.remove('hidden');
+  };
+  window.closeSidebar = () => {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sidebar-overlay').classList.add('hidden');
+  };
+
+  window.toggleService = function(el, name, price) {
+    const sel = el.dataset.selected === 'true';
+    el.dataset.selected = !sel;
+    el.classList.toggle('border-bee-yellow', !sel);
+    el.classList.toggle('bg-bee-soft', !sel);
+    if (!sel) { if (!selectedServices.find(s => s.name === name)) selectedServices.push({ name, price }); }
+    else { selectedServices = selectedServices.filter(s => s.name !== name); }
+    updateEstPrice();
+  };
+
+  window.updateEstPrice = function() {
+    const pieces = parseInt(document.getElementById('pieces-count').value) || 1;
+    const total = selectedServices.reduce((a, b) => a + b.price * pieces, 0);
+    document.getElementById('est-price').textContent = '₹' + total;
+  };
+  document.getElementById('pieces-count').addEventListener('input', window.updateEstPrice);
+
+  window.selectSlot = function(el, slot) {
+    document.querySelectorAll('.slot-btn').forEach(b => { b.classList.remove('border-bee-yellow','bg-bee-soft'); });
+    el.classList.add('border-bee-yellow','bg-bee-soft');
+    selectedSlot = slot;
+  };
+
+  window.goStep = function(step) {
+    if (step === 2 && !selectedServices.length) { showToast('Select at least one service', 'e'); return; }
+    if (step === 3) {
+      const date = document.getElementById('pickup-date').value;
+      const addr = document.getElementById('pickup-address').value.trim();
+      if (!date) { showToast('Select a pickup date', 'e'); return; }
+      if (!selectedSlot) { showToast('Select a time slot', 'e'); return; }
+      if (!addr) { showToast('Enter pickup address', 'e'); return; }
+      renderOrderSummary();
+    }
+    [1,2,3].forEach(i => { document.getElementById('order-step-'+i).classList.add('hidden'); });
+    document.getElementById('order-step-'+step).classList.remove('hidden');
+    updateStepIndicators(step);
+  };
+
+  function updateStepIndicators(step) {
+    [1,2,3].forEach(i => {
+      const el = document.getElementById('step-'+i+'-ind');
+      const div = el.querySelector('div');
+      if (i < step) { div.className = 'w-8 h-8 rounded-full bg-bee-green flex items-center justify-center font-display font-bold text-white text-sm'; div.textContent = '✓'; }
+      else if (i === step) { div.className = 'w-8 h-8 rounded-full bg-bee-yellow flex items-center justify-center font-display font-bold text-bee-dark text-sm'; div.textContent = i; }
+      else { div.className = 'w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center font-display font-bold text-gray-400 text-sm'; div.textContent = i; }
+    });
+  }
+
+  function renderOrderSummary() {
+    const pieces = parseInt(document.getElementById('pieces-count').value) || 1;
+    const total = selectedServices.reduce((a, b) => a + b.price * pieces, 0);
+    const date = document.getElementById('pickup-date').value;
+    const addr = document.getElementById('pickup-address').value;
+    const notes = document.getElementById('special-notes').value;
+    document.getElementById('order-summary').innerHTML = `
+      <div class="flex justify-between text-sm"><span class="text-gray-400">Services</span><span class="font-medium">${selectedServices.map(s=>s.name).join(', ')}</span></div>
+      <div class="flex justify-between text-sm"><span class="text-gray-400">Pieces</span><span class="font-medium">${pieces}</span></div>
+      <div class="flex justify-between text-sm"><span class="text-gray-400">Pickup Date</span><span class="font-medium">${date}</span></div>
+      <div class="flex justify-between text-sm"><span class="text-gray-400">Slot</span><span class="font-medium">${selectedSlot}</span></div>
+      <div class="flex justify-between text-sm"><span class="text-gray-400">Address</span><span class="font-medium text-right max-w-[60%]">${addr}</span></div>
+      ${notes ? `<div class="flex justify-between text-sm"><span class="text-gray-400">Notes</span><span class="font-medium">${notes}</span></div>` : ''}
+      <div class="border-t border-gray-100 pt-3 flex justify-between"><span class="font-display font-bold text-bee-dark">Total</span><span class="font-display font-black text-xl text-bee-dark">₹${total}</span></div>
+    `;
+  }
+
+  window.placeOrder = async function() {
+    const pieces = parseInt(document.getElementById('pieces-count').value) || 1;
+    const total = selectedServices.reduce((a, b) => a + b.price * pieces, 0);
+    const coins = Math.floor(total / 10);
+    try {
+      await addDoc(collection(db, 'orders'), {
+        userId: currentUser.uid,
+        userName: userData.name,
+        userPhone: userData.phone,
+        services: selectedServices.map(s => s.name),
+        pieces,
+        totalPrice: total,
+        date: document.getElementById('pickup-date').value,
+        slot: selectedSlot,
+        address: document.getElementById('pickup-address').value,
+        notes: document.getElementById('special-notes').value,
+        status: 'pending',
+        createdAt: serverTimestamp(),
+        coinsEarned: coins,
+      });
+      // Update coins
+      await updateDoc(doc(db, 'users', currentUser.uid), {
+        beeCoins: (userData.beeCoins || 0) + coins,
+        totalOrders: (userData.totalOrders || 0) + 1,
+      });
+      userData.beeCoins = (userData.beeCoins || 0) + coins;
+      document.getElementById('coins-display').textContent = userData.beeCoins;
+      document.getElementById('coins-big').textContent = userData.beeCoins;
+      showToast('Order placed! +' + coins + ' Bee Coins earned 🐝');
+      selectedServices = []; selectedSlot = '';
+      goStep(1);
+      setTimeout(() => showSection('orders'), 1500);
+    } catch(e) { showToast('Failed to place order. Try again.', 'e'); }
+  };
+
+  window.filterOrders = function(type, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    if (type === 'all') renderOrders(allOrders);
+    else if (type === 'active') renderOrders(allOrders.filter(o => !['delivered','cancelled'].includes(o.status)));
+    else renderOrders(allOrders.filter(o => o.status === 'delivered'));
+  };
+
+  window.trackSingleOrder = function() {
+    const id = document.getElementById('track-id-input').value.trim();
+    const order = allOrders.find(o => o.id.slice(-6).toUpperCase() === id.toUpperCase() || o.id === id);
+    const res = document.getElementById('track-result');
+    if (!order) { showToast('Order not found', 'e'); return; }
+    const stages = ['pending','confirmed','pickedup','washing','ironing','out-for-delivery','delivered'];
+    const idx = stages.indexOf(order.status);
+    res.classList.remove('hidden');
+    res.innerHTML = `
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display font-bold text-bee-dark">#${order.id.slice(-6).toUpperCase()}</h3>
+        <span class="status-chip ${statusColor(order.status)}">${statusLabel(order.status)}</span>
+      </div>
+      <div class="space-y-3">
+        ${stages.map((s, i) => `
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${i <= idx ? 'bg-bee-yellow text-bee-dark' : 'bg-gray-100 text-gray-400'}">
+              ${i < idx ? '✓' : i+1}
+            </div>
+            <span class="text-sm ${i <= idx ? 'text-bee-dark font-medium' : 'text-gray-400'}">${statusLabel(s)}</span>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  };
+
+  window.openAddressModal = () => document.getElementById('address-modal').classList.add('open');
+  window.closeAddressModal = () => document.getElementById('address-modal').classList.remove('open');
+
+  window.saveAddress = async function() {
+    const label = document.getElementById('addr-label').value.trim();
+    const line1 = document.getElementById('addr-line1').value.trim();
+    const area = document.getElementById('addr-area').value.trim();
+    const city = document.getElementById('addr-city').value.trim();
+    const pincode = document.getElementById('addr-pincode').value.trim();
+    if (!label || !line1 || !area || !pincode) { showToast('Fill all fields', 'e'); return; }
+    const addr = { label, line1, area, city, pincode };
+    await updateDoc(doc(db, 'users', currentUser.uid), { addresses: arrayUnion(addr) });
+    userData.addresses = [...(userData.addresses || []), addr];
+    renderAddresses(userData.addresses);
+    closeAddressModal();
+    showToast('Address saved!');
+  };
+
+  window.deleteAddress = async function(i) {
+    userData.addresses.splice(i, 1);
+    await updateDoc(doc(db, 'users', currentUser.uid), { addresses: userData.addresses });
+    renderAddresses(userData.addresses);
+    showToast('Address removed');
+  };
+
+  window.updateProfile = async function() {
+    const name = document.getElementById('edit-name').value.trim();
+    const phone = document.getElementById('edit-phone').value.trim();
+    await updateDoc(doc(db, 'users', currentUser.uid), { name, phone });
+    userData.name = name; userData.phone = phone;
+    document.getElementById('user-greet').textContent = name.split(' ')[0];
+    document.getElementById('profile-name').textContent = name;
+    document.getElementById('avatar-text').textContent = name[0]?.toUpperCase();
+    showToast('Profile updated!');
+  };
+
+  window.rateOrder = function(id) { showToast('Rating feature coming soon! 🐝'); };
+
+  window.logoutUser = async function() {
+    await signOut(auth);
+    window.location.href = '../index.html';
+  };
+
+  window.showToast = function(msg, type) {
+    const t = document.getElementById('toast');
+    document.getElementById('toast-text').textContent = msg;
+    document.getElementById('toast-icon').textContent = type === 'e' ? '⚠' : '✓';
+    t.classList.remove('translate-x-full');
+    setTimeout(() => t.classList.add('translate-x-full'), 3200);
+  };
+  function showToast(msg, type) { window.showToast(msg, type); }
+</script>
+</body>
+</html>

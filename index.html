@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DooBeee – Smart Laundry & Ironing at Your Doorstep</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="DooBeee – Premium cloth washing and dress ironing service at your doorstep. Book pickup, track garments in real-time, and enjoy fresh clothes without the hassle." />
+  <meta name="keywords" content="laundry service, ironing service, cloth washing, doorstep laundry, DooBeee, wash and fold, garment care" />
+  <meta name="author" content="DooBeee" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://doobee.in/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://doobee.in/" />
+  <meta property="og:title" content="DooBeee – Smart Laundry & Ironing Service" />
+  <meta property="og:description" content="Fresh clothes, zero effort. Book pickup, track every garment, and enjoy doorstep delivery." />
+  <meta property="og:image" content="https://doobee.in/assets/og-image.jpg" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DooBeee – Smart Laundry & Ironing Service" />
+  <meta name="twitter:description" content="Fresh clothes, zero effort. Book pickup, track every garment, and enjoy doorstep delivery." />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "DooBeee",
+    "description": "Premium laundry and ironing service with doorstep pickup and delivery",
+    "url": "https://doobee.in",
+    "telephone": "+91-XXXXXXXXXX",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Your City",
+      "addressCountry": "IN"
+    },
+    "priceRange": "₹₹",
+    "openingHours": "Mo-Su 07:00-21:00",
+    "sameAs": ["https://www.instagram.com/doobee", "https://www.facebook.com/doobee"]
+  }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            body: ['DM Sans', 'sans-serif'],
+          },
+          colors: {
+            bee: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            },
+            ink: {
+              900: '#0d0d14',
+              800: '#16161f',
+              700: '#1e1e2a',
+              600: '#2a2a38',
+            },
+            foam: '#f0f4ff',
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'float2': 'float 8s ease-in-out infinite 1s',
+            'spin-slow': 'spin 20s linear infinite',
+            'fade-up': 'fadeUp 0.6s ease forwards',
+            'slide-in': 'slideIn 0.5s ease forwards',
+            'pulse-ring': 'pulseRing 2s ease-out infinite',
+            'marquee': 'marquee 25s linear infinite',
+          },
+          keyframes: {
+            float: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-18px)' } },
+            fadeUp: { from: { opacity: 0, transform: 'translateY(30px)' }, to: { opacity: 1, transform: 'translateY(0)' } },
+            slideIn: { from: { opacity: 0, transform: 'translateX(-20px)' }, to: { opacity: 1, transform: 'translateX(0)' } },
+            pulseRing: { '0%': { transform: 'scale(0.8)', opacity: 0.8 }, '100%': { transform: 'scale(1.6)', opacity: 0 } },
+            marquee: { '0%': { transform: 'translateX(0)' }, '100%': { transform: 'translateX(-50%)' } },
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: #0d0d14; color: #f5f5f0; overflow-x: hidden; }
+    
+    .noise::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.5;
+    }
+
+    .glow-yellow { box-shadow: 0 0 40px rgba(251,191,36,0.25); }
+    .glow-text { text-shadow: 0 0 40px rgba(251,191,36,0.4); }
+    
+    .mesh-bg {
+      background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(251,191,36,0.12) 0%, transparent 60%),
+                  radial-gradient(ellipse 60% 40% at 80% 80%, rgba(96,165,250,0.06) 0%, transparent 50%),
+                  #0d0d14;
+    }
+
+    .card-hover {
+      transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 30px rgba(251,191,36,0.1);
+    }
+
+    .btn-bee {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #0d0d14;
+      font-weight: 700;
+      font-family: 'Syne', sans-serif;
+      letter-spacing: 0.02em;
+      transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-bee::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #fef3c7, #fbbf24);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .btn-bee:hover { transform: scale(1.05); box-shadow: 0 8px 30px rgba(251,191,36,0.4); }
+    .btn-bee:hover::after { opacity: 1; }
+    .btn-bee span { position: relative; z-index: 1; }
+
+    .glass {
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .progress-bar {
+      background: linear-gradient(90deg, #fbbf24, #f59e0b);
+      border-radius: 99px;
+      animation: progress 3s ease-in-out infinite;
+    }
+
+    @keyframes progress {
+      0%, 100% { width: 0%; }
+      50% { width: 100%; }
+    }
+
+    .step-line::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 100%;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, #fbbf24, transparent);
+      transform: translateY(-50%);
+    }
+
+    .tag-scroll { display: flex; gap: 1rem; white-space: nowrap; }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s cubic-bezier(0.16,1,0.3,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Nav */
+    nav { backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #0d0d14; }
+    ::-webkit-scrollbar-thumb { background: #fbbf24; border-radius: 99px; }
+
+    /* Modal */
+    .modal-overlay { backdrop-filter: blur(8px); }
+    
+    /* Input focus */
+    .input-bee:focus { outline: none; border-color: #fbbf24; box-shadow: 0 0 0 3px rgba(251,191,36,0.2); }
+
+    /* Status pill */
+    .status-washing { background: rgba(59,130,246,0.2); color: #93c5fd; border: 1px solid rgba(59,130,246,0.3); }
+    .status-ironing { background: rgba(251,191,36,0.2); color: #fcd34d; border: 1px solid rgba(251,191,36,0.3); }
+    .status-ready { background: rgba(34,197,94,0.2); color: #86efac; border: 1px solid rgba(34,197,94,0.3); }
+    .status-delivery { background: rgba(168,85,247,0.2); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.3); }
+  </style>
+</head>
+<body class="noise mesh-bg">
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 px-6 py-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-2 group">
+        <div class="w-9 h-9 rounded-xl bg-bee-400 flex items-center justify-center glow-yellow group-hover:scale-110 transition-transform duration-300">
+          <span class="text-ink-900 font-display font-800 text-lg">D</span>
+        </div>
+        <span class="font-display font-bold text-2xl tracking-tight">
+          Doo<span class="text-bee-400">Beee</span>
+        </span>
+      </a>
+
+      <!-- Nav Links -->
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-white/60">
+        <a href="#services" class="hover:text-bee-400 transition-colors">Services</a>
+        <a href="#how-it-works" class="hover:text-bee-400 transition-colors">How It Works</a>
+        <a href="#pricing" class="hover:text-bee-400 transition-colors">Pricing</a>
+        <a href="#features" class="hover:text-bee-400 transition-colors">Features</a>
+        <a href="#faq" class="hover:text-bee-400 transition-colors">FAQ</a>
+      </div>
+
+      <!-- CTA -->
+      <div class="flex items-center gap-3">
+        <a href="pages/login.html" class="text-sm text-white/60 hover:text-white transition-colors hidden md:block">Log in</a>
+        <a href="pages/register.html" class="btn-bee px-5 py-2 rounded-xl text-sm">
+          <span>Book Now</span>
+        </a>
+        <!-- Mobile menu button -->
+        <button id="mobileMenuBtn" class="md:hidden text-white/60 hover:text-white" onclick="toggleMobileMenu()">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden mt-4 glass rounded-2xl p-4 flex flex-col gap-3">
+      <a href="#services" class="text-white/70 hover:text-bee-400 py-2 transition-colors">Services</a>
+      <a href="#how-it-works" class="text-white/70 hover:text-bee-400 py-2 transition-colors">How It Works</a>
+      <a href="#pricing" class="text-white/70 hover:text-bee-400 py-2 transition-colors">Pricing</a>
+      <a href="#features" class="text-white/70 hover:text-bee-400 py-2 transition-colors">Features</a>
+      <a href="pages/login.html" class="text-white/70 hover:text-bee-400 py-2 transition-colors">Log In</a>
+      <a href="pages/register.html" class="btn-bee px-5 py-2 rounded-xl text-sm text-center"><span>Book Now →</span></a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="min-h-screen flex items-center px-6 pt-24 pb-16 relative overflow-hidden">
+    <!-- Decorative circles -->
+    <div class="absolute top-1/4 right-10 w-64 h-64 rounded-full border border-bee-400/10 animate-spin-slow pointer-events-none"></div>
+    <div class="absolute top-1/3 right-20 w-32 h-32 rounded-full border border-bee-400/20 animate-spin-slow pointer-events-none" style="animation-direction:reverse; animation-duration:12s"></div>
+    <div class="absolute -bottom-20 -left-20 w-80 h-80 rounded-full bg-bee-400/5 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto w-full grid lg:grid-cols-2 gap-16 items-center">
+      <!-- Left -->
+      <div>
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 glass px-4 py-2 rounded-full text-sm text-bee-400 font-medium mb-8 animate-fade-up">
+          <span class="w-2 h-2 rounded-full bg-bee-400 animate-pulse inline-block"></span>
+          Now serving 500+ happy customers
+        </div>
+
+        <h1 class="font-display font-extrabold text-5xl lg:text-7xl leading-[0.95] mb-6 animate-fade-up" style="animation-delay:0.1s">
+          Fresh clothes,<br/>
+          <span class="text-bee-400 glow-text">zero effort.</span>
+        </h1>
+
+        <p class="text-white/50 text-lg lg:text-xl leading-relaxed mb-10 max-w-md animate-fade-up" style="animation-delay:0.2s">
+          DooBeee picks up your clothes, washes, irons, and delivers them back — spotless and crisp. Track every garment in real time.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4 mb-12 animate-fade-up" style="animation-delay:0.3s">
+          <a href="pages/book.html" class="btn-bee px-8 py-4 rounded-2xl text-base flex items-center justify-center gap-2">
+            <span>Book a Pickup</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+          <a href="#how-it-works" class="glass px-8 py-4 rounded-2xl text-base text-white/70 hover:text-white hover:bg-white/10 transition-all flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            See how it works
+          </a>
+        </div>
+
+        <!-- Stats -->
+        <div class="flex gap-8 animate-fade-up" style="animation-delay:0.4s">
+          <div>
+            <div class="font-display font-bold text-3xl text-bee-400">1K+</div>
+            <div class="text-white/40 text-sm">Monthly orders</div>
+          </div>
+          <div class="w-px bg-white/10"></div>
+          <div>
+            <div class="font-display font-bold text-3xl">4.9★</div>
+            <div class="text-white/40 text-sm">Customer rating</div>
+          </div>
+          <div class="w-px bg-white/10"></div>
+          <div>
+            <div class="font-display font-bold text-3xl">24h</div>
+            <div class="text-white/40 text-sm">Turnaround</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right - Live Order Card -->
+      <div class="relative animate-fade-up" style="animation-delay:0.3s">
+        <!-- Floating cards -->
+        <div class="relative z-10 animate-float">
+          <!-- Main card -->
+          <div class="glass rounded-3xl p-6 max-w-sm mx-auto">
+            <div class="flex items-center justify-between mb-5">
+              <div>
+                <p class="text-white/40 text-xs font-medium uppercase tracking-widest">Order #DB-2024</p>
+                <p class="font-display font-bold text-lg">Riya's Laundry</p>
+              </div>
+              <span class="status-washing px-3 py-1 rounded-full text-xs font-medium">Washing</span>
+            </div>
+            
+            <!-- Garment tracking -->
+            <div class="space-y-3 mb-5">
+              <p class="text-white/40 text-xs uppercase tracking-wider mb-2">Garment Status</p>
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center text-sm">👔</div>
+                <div class="flex-1">
+                  <p class="text-sm font-medium">White Formal Shirt</p>
+                  <div class="flex items-center gap-2 mt-1">
+                    <div class="h-1.5 flex-1 bg-white/10 rounded-full overflow-hidden">
+                      <div class="h-full w-3/4 bg-blue-400 rounded-full"></div>
+                    </div>
+                    <span class="text-xs text-white/40">75%</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center text-sm">👗</div>
+                <div class="flex-1">
+                  <p class="text-sm font-medium">Blue Saree</p>
+                  <div class="flex items-center gap-2 mt-1">
+                    <div class="h-1.5 flex-1 bg-white/10 rounded-full overflow-hidden">
+                      <div class="h-full w-full bg-green-400 rounded-full"></div>
+                    </div>
+                    <span class="text-xs text-green-400 text-xs">Ready ✓</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-amber-500/20 flex items-center justify-center text-sm">👖</div>
+                <div class="flex-1">
+                  <p class="text-sm font-medium">Denim Jeans</p>
+                  <div class="flex items-center gap-2 mt-1">
+                    <div class="h-1.5 flex-1 bg-white/10 rounded-full overflow-hidden">
+                      <div class="h-full w-1/2 bg-amber-400 rounded-full"></div>
+                    </div>
+                    <span class="text-xs text-white/40">Ironing</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ETA -->
+            <div class="bg-bee-400/10 border border-bee-400/20 rounded-2xl p-3 flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-bee-400/20 flex items-center justify-center">
+                <svg class="w-5 h-5 text-bee-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <div>
+                <p class="text-xs text-white/40">Estimated delivery</p>
+                <p class="font-display font-bold text-sm text-bee-400">Today, 6:00 PM</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating badges -->
+          <div class="absolute -top-4 -right-4 glass rounded-2xl px-4 py-3 animate-float2 text-sm font-medium">
+            🌿 Eco wash saved!
+          </div>
+          <div class="absolute -bottom-4 -left-4 glass rounded-2xl px-4 py-3 animate-float text-sm font-medium" style="animation-delay:2s">
+            ⚡ SOS Mode available
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee Trust Bar -->
+  <div class="py-4 border-y border-white/5 overflow-hidden">
+    <div class="tag-scroll animate-marquee">
+      <span class="glass px-4 py-2 rounded-full text-sm text-white/50">👕 Wash & Fold</span>
+      <span class="glass px-4 py-2 rounded-full text-sm text-white/50">🧺 Dry Cleaning</span>
+      <span class="glass px-4 py-2 rounded-full text-sm text-white/50">🔥 Steam Ironing</span>
+      <span class="glass px-4 py-2 rounded-full text-sm text-white/50">🛏 Bedsheet Wash</span>
+      <span class="glass px-4 py-2 rounded-full text-sm text-white/50">⚡ Same-Day Service</span>
+      <span class="glass px-4 py-2 rounded-full text-sm text-white/50">📍 Live Tracking</span>
+      <span class="glass px-4 py-2 rounded-full text-sm text-white/50">🌿 Eco-Friendly</span>
+      <span class="glass px-4 py-2 rounded-full text-sm text-white/50">🔒 Damage Protection</span>
+      <!-- Duplicate for seamless loop -->
+      <span class="glass px-4 py-2 rounded-full text-sm text-white/50">👕 Wash & Fold</span>
+      <span class="glass px-4 py-2 rounded-full text-sm text-white/50">🧺 Dry Cleaning</span>
+      <span class="glass px-4 py-2 rounded-full text-sm text-white/50">🔥 Steam Ironing</span>
+      <span class="glass px-4 py-2 rounded-full text-sm text-white/50">🛏 Bedsheet Wash</span>
+      <span class="glass px-4 py-2 rounded-full text-sm text-white/50">⚡ Same-Day Service</span>
+      <span class="glass px-4 py-2 rounded-full text-sm text-white/50">📍 Live Tracking</span>
+      <span class="glass px-4 py-2 rounded-full text-sm text-white/50">🌿 Eco-Friendly</span>
+      <span class="glass px-4 py-2 rounded-full text-sm text-white/50">🔒 Damage Protection</span>
+    </div>
+  </div>
+
+  <!-- Services Section -->
+  <section id="services" class="py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16 reveal">
+        <span class="text-bee-400 text-sm font-medium uppercase tracking-widest">What We Offer</span>
+        <h2 class="font-display font-extrabold text-4xl lg:text-6xl mt-3">Our Services</h2>
+        <p class="text-white/40 mt-4 max-w-xl mx-auto">Everything your wardrobe needs, handled with care.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Service cards -->
+        <div class="glass rounded-3xl p-6 card-hover reveal cursor-pointer" onclick="window.location.href='pages/book.html?service=wash-fold'">
+          <div class="w-14 h-14 rounded-2xl bg-blue-500/20 flex items-center justify-center text-2xl mb-5">🫧</div>
+          <h3 class="font-display font-bold text-xl mb-2">Wash & Fold</h3>
+          <p class="text-white/50 text-sm leading-relaxed mb-4">Machine-washed with premium detergents, gently dried and neatly folded.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-bee-400 font-display font-bold">From ₹8/item</span>
+            <span class="text-white/30 text-sm">24hr turnaround</span>
+          </div>
+        </div>
+
+        <div class="glass rounded-3xl p-6 card-hover reveal cursor-pointer" style="transition-delay:0.1s" onclick="window.location.href='pages/book.html?service=ironing'">
+          <div class="w-14 h-14 rounded-2xl bg-amber-500/20 flex items-center justify-center text-2xl mb-5">🔥</div>
+          <h3 class="font-display font-bold text-xl mb-2">Steam Ironing</h3>
+          <p class="text-white/50 text-sm leading-relaxed mb-4">Professional steam iron for wrinkle-free, crisp clothes every time.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-bee-400 font-display font-bold">From ₹5/item</span>
+            <span class="text-white/30 text-sm">12hr turnaround</span>
+          </div>
+        </div>
+
+        <div class="glass rounded-3xl p-6 card-hover reveal cursor-pointer" style="transition-delay:0.2s" onclick="window.location.href='pages/book.html?service=dry-clean'">
+          <div class="w-14 h-14 rounded-2xl bg-purple-500/20 flex items-center justify-center text-2xl mb-5">✨</div>
+          <h3 class="font-display font-bold text-xl mb-2">Dry Cleaning</h3>
+          <p class="text-white/50 text-sm leading-relaxed mb-4">For delicate fabrics, suits, and ethnic wear needing special care.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-bee-400 font-display font-bold">From ₹150/item</span>
+            <span class="text-white/30 text-sm">48hr turnaround</span>
+          </div>
+        </div>
+
+        <div class="glass rounded-3xl p-6 card-hover reveal cursor-pointer" style="transition-delay:0.1s" onclick="window.location.href='pages/book.html?service=wash-iron'">
+          <div class="w-14 h-14 rounded-2xl bg-green-500/20 flex items-center justify-center text-2xl mb-5">💫</div>
+          <h3 class="font-display font-bold text-xl mb-2">Wash + Iron Combo</h3>
+          <p class="text-white/50 text-sm leading-relaxed mb-4">Get both services bundled — save more, look better.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-bee-400 font-display font-bold">From ₹12/item</span>
+            <span class="text-white/30 text-sm">Save 20%</span>
+          </div>
+        </div>
+
+        <div class="glass rounded-3xl p-6 card-hover reveal cursor-pointer" style="transition-delay:0.2s" onclick="window.location.href='pages/book.html?service=bedsheet'">
+          <div class="w-14 h-14 rounded-2xl bg-rose-500/20 flex items-center justify-center text-2xl mb-5">🛏</div>
+          <h3 class="font-display font-bold text-xl mb-2">Bedsheets & Linen</h3>
+          <p class="text-white/50 text-sm leading-relaxed mb-4">Large item washing with proper hygiene cycles and pressed delivery.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-bee-400 font-display font-bold">From ₹40/piece</span>
+            <span class="text-white/30 text-sm">48hr turnaround</span>
+          </div>
+        </div>
+
+        <!-- SOS Card -->
+        <div class="rounded-3xl p-6 card-hover reveal cursor-pointer bg-gradient-to-br from-red-500/20 to-orange-500/10 border border-red-500/20" style="transition-delay:0.3s" onclick="window.location.href='pages/book.html?service=sos'">
+          <div class="w-14 h-14 rounded-2xl bg-red-500/20 flex items-center justify-center text-2xl mb-5">⚡</div>
+          <h3 class="font-display font-bold text-xl mb-2">SOS Emergency</h3>
+          <p class="text-white/50 text-sm leading-relaxed mb-4">Urgent stain? Event tonight? Get priority pickup and 6-hour return.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-red-400 font-display font-bold">From ₹50/item</span>
+            <span class="text-white/30 text-sm">6hr return</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how-it-works" class="py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16 reveal">
+        <span class="text-bee-400 text-sm font-medium uppercase tracking-widest">Simple Process</span>
+        <h2 class="font-display font-extrabold text-4xl lg:text-6xl mt-3">How DooBeee Works</h2>
+      </div>
+
+      <div class="grid md:grid-cols-4 gap-6 relative">
+        <div class="glass rounded-3xl p-6 text-center relative reveal card-hover">
+          <div class="w-16 h-16 rounded-2xl bg-bee-400/20 flex items-center justify-center text-3xl mx-auto mb-4">📱</div>
+          <div class="font-display font-extrabold text-5xl text-bee-400/20 absolute top-4 right-4">01</div>
+          <h3 class="font-display font-bold text-lg mb-2">Book Online</h3>
+          <p class="text-white/40 text-sm">Choose your service, select pickup time, add your clothes.</p>
+        </div>
+        <div class="glass rounded-3xl p-6 text-center relative reveal card-hover" style="transition-delay:0.1s">
+          <div class="w-16 h-16 rounded-2xl bg-blue-500/20 flex items-center justify-center text-3xl mx-auto mb-4">🛵</div>
+          <div class="font-display font-extrabold text-5xl text-blue-400/20 absolute top-4 right-4">02</div>
+          <h3 class="font-display font-bold text-lg mb-2">We Pickup</h3>
+          <p class="text-white/40 text-sm">Our rider arrives at your doorstep at the chosen slot.</p>
+        </div>
+        <div class="glass rounded-3xl p-6 text-center relative reveal card-hover" style="transition-delay:0.2s">
+          <div class="w-16 h-16 rounded-2xl bg-purple-500/20 flex items-center justify-center text-3xl mx-auto mb-4">🫧</div>
+          <div class="font-display font-extrabold text-5xl text-purple-400/20 absolute top-4 right-4">03</div>
+          <h3 class="font-display font-bold text-lg mb-2">We Clean</h3>
+          <p class="text-white/40 text-sm">Each garment tracked individually through wash, dry, iron.</p>
+        </div>
+        <div class="glass rounded-3xl p-6 text-center relative reveal card-hover" style="transition-delay:0.3s">
+          <div class="w-16 h-16 rounded-2xl bg-green-500/20 flex items-center justify-center text-3xl mx-auto mb-4">✅</div>
+          <div class="font-display font-extrabold text-5xl text-green-400/20 absolute top-4 right-4">04</div>
+          <h3 class="font-display font-bold text-lg mb-2">We Deliver</h3>
+          <p class="text-white/40 text-sm">Fresh, crisp clothes delivered back to your door.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Unique Features Section -->
+  <section id="features" class="py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16 reveal">
+        <span class="text-bee-400 text-sm font-medium uppercase tracking-widest">Only on DooBeee</span>
+        <h2 class="font-display font-extrabold text-4xl lg:text-6xl mt-3">Features built for you</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="glass rounded-3xl p-6 reveal card-hover col-span-1 lg:col-span-2">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-bee-400/20 flex items-center justify-center text-xl flex-shrink-0">🧵</div>
+            <div>
+              <h3 class="font-display font-bold text-xl mb-2">Per-Garment Live Tracking</h3>
+              <p class="text-white/50 text-sm leading-relaxed">Unlike others who track orders, DooBeee tracks EVERY item — shirt by shirt, saree by saree. Know exactly what stage each piece of clothing is in.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass rounded-3xl p-6 reveal card-hover" style="transition-delay:0.1s">
+          <div class="w-12 h-12 rounded-2xl bg-green-500/20 flex items-center justify-center text-xl mb-4">🌿</div>
+          <h3 class="font-display font-bold text-lg mb-2">Eco Points</h3>
+          <p class="text-white/50 text-sm">Earn rewards for choosing eco-friendly cold washes. Redeem for discounts.</p>
+        </div>
+
+        <div class="glass rounded-3xl p-6 reveal card-hover" style="transition-delay:0.1s">
+          <div class="w-12 h-12 rounded-2xl bg-purple-500/20 flex items-center justify-center text-xl mb-4">📖</div>
+          <h3 class="font-display font-bold text-lg mb-2">Wardrobe History</h3>
+          <p class="text-white/50 text-sm">Every garment you've washed is logged. Track care history and fabric tips.</p>
+        </div>
+
+        <div class="glass rounded-3xl p-6 reveal card-hover" style="transition-delay:0.2s">
+          <div class="w-12 h-12 rounded-2xl bg-red-500/20 flex items-center justify-center text-xl mb-4">🛡️</div>
+          <h3 class="font-display font-bold text-lg mb-2">Damage Protection</h3>
+          <p class="text-white/50 text-sm">File a claim directly in the app if any clothing is damaged. Fully protected.</p>
+        </div>
+
+        <div class="glass rounded-3xl p-6 reveal card-hover col-span-1 lg:col-span-2" style="transition-delay:0.2s">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/20 flex items-center justify-center text-xl flex-shrink-0">📦</div>
+            <div>
+              <h3 class="font-display font-bold text-xl mb-2">Smart Subscription Plans</h3>
+              <p class="text-white/50 text-sm leading-relaxed">Weekly or monthly bundles with auto-scheduled pickups. Never think about laundry again. Cancel anytime. Save up to 30%.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass rounded-3xl p-6 reveal card-hover" style="transition-delay:0.3s">
+          <div class="w-12 h-12 rounded-2xl bg-cyan-500/20 flex items-center justify-center text-xl mb-4">🤖</div>
+          <h3 class="font-display font-bold text-lg mb-2">Fabric AI Tips</h3>
+          <p class="text-white/50 text-sm">Snap a photo of your garment tag and get personalized care recommendations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing" class="py-24 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-16 reveal">
+        <span class="text-bee-400 text-sm font-medium uppercase tracking-widest">Simple Pricing</span>
+        <h2 class="font-display font-extrabold text-4xl lg:text-6xl mt-3">Pay only for what you wash</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Basic -->
+        <div class="glass rounded-3xl p-6 reveal card-hover">
+          <h3 class="font-display font-bold text-xl mb-1">Pay-per-use</h3>
+          <p class="text-white/40 text-sm mb-5">Perfect for occasional needs</p>
+          <div class="font-display font-extrabold text-4xl mb-2">₹8<span class="text-lg font-body font-normal text-white/40">/item</span></div>
+          <p class="text-white/30 text-xs mb-6">Wash & Fold starts at</p>
+          <ul class="space-y-3 mb-6 text-sm text-white/60">
+            <li class="flex gap-2"><span class="text-bee-400">✓</span> Live garment tracking</li>
+            <li class="flex gap-2"><span class="text-bee-400">✓</span> Doorstep pickup & delivery</li>
+            <li class="flex gap-2"><span class="text-bee-400">✓</span> Damage protection</li>
+            <li class="flex gap-2"><span class="text-bee-400">✓</span> Eco points</li>
+          </ul>
+          <a href="pages/book.html" class="glass w-full py-3 rounded-2xl text-center text-sm font-medium hover:bg-white/10 transition-all block">Book Now</a>
+        </div>
+
+        <!-- Pro -->
+        <div class="rounded-3xl p-6 reveal card-hover bg-gradient-to-br from-bee-400/20 to-amber-600/10 border border-bee-400/30 relative" style="transition-delay:0.1s">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-bee-400 text-ink-900 text-xs font-bold px-4 py-1 rounded-full">MOST POPULAR</div>
+          <h3 class="font-display font-bold text-xl mb-1">Weekly Plan</h3>
+          <p class="text-white/40 text-sm mb-5">For regular laundry needs</p>
+          <div class="font-display font-extrabold text-4xl mb-2 text-bee-400">₹499<span class="text-lg font-body font-normal text-white/40">/week</span></div>
+          <p class="text-white/30 text-xs mb-6">Up to 50 items/week</p>
+          <ul class="space-y-3 mb-6 text-sm text-white/60">
+            <li class="flex gap-2"><span class="text-bee-400">✓</span> All Pay-per-use features</li>
+            <li class="flex gap-2"><span class="text-bee-400">✓</span> Auto-scheduled pickup</li>
+            <li class="flex gap-2"><span class="text-bee-400">✓</span> Priority processing</li>
+            <li class="flex gap-2"><span class="text-bee-400">✓</span> Wardrobe history log</li>
+            <li class="flex gap-2"><span class="text-bee-400">✓</span> Save 25%</li>
+          </ul>
+          <a href="pages/register.html?plan=weekly" class="btn-bee w-full py-3 rounded-2xl text-center text-sm block"><span>Subscribe Now</span></a>
+        </div>
+
+        <!-- Premium -->
+        <div class="glass rounded-3xl p-6 reveal card-hover" style="transition-delay:0.2s">
+          <h3 class="font-display font-bold text-xl mb-1">Monthly Plan</h3>
+          <p class="text-white/40 text-sm mb-5">For families & heavy users</p>
+          <div class="font-display font-extrabold text-4xl mb-2">₹1,599<span class="text-lg font-body font-normal text-white/40">/month</span></div>
+          <p class="text-white/30 text-xs mb-6">Unlimited items</p>
+          <ul class="space-y-3 mb-6 text-sm text-white/60">
+            <li class="flex gap-2"><span class="text-bee-400">✓</span> All Weekly features</li>
+            <li class="flex gap-2"><span class="text-bee-400">✓</span> Free dry cleaning (2/mo)</li>
+            <li class="flex gap-2"><span class="text-bee-400">✓</span> Fabric AI scan unlimited</li>
+            <li class="flex gap-2"><span class="text-bee-400">✓</span> Dedicated support</li>
+            <li class="flex gap-2"><span class="text-bee-400">✓</span> Save 30%</li>
+          </ul>
+          <a href="pages/register.html?plan=monthly" class="glass w-full py-3 rounded-2xl text-center text-sm font-medium hover:bg-white/10 transition-all block">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16 reveal">
+        <h2 class="font-display font-extrabold text-4xl lg:text-5xl">Loved by customers</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="glass rounded-3xl p-6 reveal card-hover">
+          <div class="flex gap-1 mb-4">
+            <span class="text-bee-400">★★★★★</span>
+          </div>
+          <p class="text-white/60 text-sm leading-relaxed mb-5">"The garment tracking is insane! I can see exactly which shirt is being ironed. Never seen this anywhere else."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-bee-400 to-orange-500 flex items-center justify-center font-bold text-ink-900">R</div>
+            <div>
+              <p class="font-medium text-sm">Ramesh K.</p>
+              <p class="text-white/30 text-xs">Weekly subscriber</p>
+            </div>
+          </div>
+        </div>
+        <div class="glass rounded-3xl p-6 reveal card-hover" style="transition-delay:0.1s">
+          <div class="flex gap-1 mb-4">
+            <span class="text-bee-400">★★★★★</span>
+          </div>
+          <p class="text-white/60 text-sm leading-relaxed mb-5">"Used SOS service for a wedding — they returned my clothes in 5 hours, perfectly pressed. Lifesaver!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-400 to-blue-500 flex items-center justify-center font-bold text-white">P</div>
+            <div>
+              <p class="font-medium text-sm">Priya S.</p>
+              <p class="text-white/30 text-xs">Monthly plan</p>
+            </div>
+          </div>
+        </div>
+        <div class="glass rounded-3xl p-6 reveal card-hover" style="transition-delay:0.2s">
+          <div class="flex gap-1 mb-4">
+            <span class="text-bee-400">★★★★★</span>
+          </div>
+          <p class="text-white/60 text-sm leading-relaxed mb-5">"Auto-scheduled weekly pickup means I literally never think about laundry. The app is beautiful too!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-green-400 to-cyan-500 flex items-center justify-center font-bold text-ink-900">A</div>
+            <div>
+              <p class="font-medium text-sm">Arjun M.</p>
+              <p class="text-white/30 text-xs">Monthly plan</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-24 px-6">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-16 reveal">
+        <h2 class="font-display font-extrabold text-4xl lg:text-5xl">Questions? We have answers.</h2>
+      </div>
+      <div class="space-y-3" id="faqContainer">
+        <!-- FAQs injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-24 px-6">
+    <div class="max-w-4xl mx-auto text-center reveal">
+      <div class="glass rounded-3xl p-12 lg:p-16 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-bee-400/10 to-transparent pointer-events-none"></div>
+        <div class="relative z-10">
+          <h2 class="font-display font-extrabold text-4xl lg:text-6xl mb-4">Ready for fresh<br/><span class="text-bee-400">worry-free</span> clothes?</h2>
+          <p class="text-white/50 mb-10 text-lg max-w-xl mx-auto">Join 1,000+ customers who trust DooBeee every week. First pickup is free!</p>
+          <a href="pages/register.html" class="btn-bee px-10 py-4 rounded-2xl text-lg inline-flex items-center gap-3">
+            <span>Get Started Free</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+          <p class="text-white/30 text-sm mt-4">No credit card required • Cancel anytime</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/5 py-16 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid md:grid-cols-4 gap-8 mb-12">
+        <div class="col-span-1">
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-8 h-8 rounded-xl bg-bee-400 flex items-center justify-center">
+              <span class="text-ink-900 font-display font-bold">D</span>
+            </div>
+            <span class="font-display font-bold text-xl">Doo<span class="text-bee-400">Beee</span></span>
+          </div>
+          <p class="text-white/30 text-sm leading-relaxed">Smart laundry for the modern lifestyle. Fresh clothes, zero effort.</p>
+        </div>
+        <div>
+          <h4 class="font-display font-semibold mb-4 text-sm uppercase tracking-widest text-white/50">Services</h4>
+          <ul class="space-y-2 text-sm text-white/30">
+            <li><a href="pages/book.html?service=wash-fold" class="hover:text-bee-400 transition-colors">Wash & Fold</a></li>
+            <li><a href="pages/book.html?service=ironing" class="hover:text-bee-400 transition-colors">Steam Ironing</a></li>
+            <li><a href="pages/book.html?service=dry-clean" class="hover:text-bee-400 transition-colors">Dry Cleaning</a></li>
+            <li><a href="pages/book.html?service=sos" class="hover:text-bee-400 transition-colors">SOS Emergency</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-display font-semibold mb-4 text-sm uppercase tracking-widest text-white/50">Company</h4>
+          <ul class="space-y-2 text-sm text-white/30">
+            <li><a href="pages/about.html" class="hover:text-bee-400 transition-colors">About Us</a></li>
+            <li><a href="pages/contact.html" class="hover:text-bee-400 transition-colors">Contact</a></li>
+            <li><a href="pages/privacy.html" class="hover:text-bee-400 transition-colors">Privacy Policy</a></li>
+            <li><a href="pages/terms.html" class="hover:text-bee-400 transition-colors">Terms</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-display font-semibold mb-4 text-sm uppercase tracking-widest text-white/50">Contact</h4>
+          <ul class="space-y-2 text-sm text-white/30">
+            <li>📞 +91-XXXXXXXXXX</li>
+            <li>✉️ hello@doobee.in</li>
+            <li>📍 Your City, India</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-white/5 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-white/20 text-sm">© 2024 DooBeee. All rights reserved.</p>
+        <div class="flex items-center gap-2 text-white/20 text-sm">
+          <span>🐝</span>
+          <span>Made with care for your wardrobe</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="fixed bottom-6 right-6 glass rounded-2xl px-5 py-4 flex items-center gap-3 text-sm transform translate-y-20 opacity-0 transition-all duration-500 z-50">
+    <span id="toastIcon" class="text-xl">🎉</span>
+    <span id="toastMsg">Welcome to DooBeee!</span>
+  </div>
+
+  <script>
+    // FAQ Data
+    const faqs = [
+      { q: "What areas do you serve?", a: "We currently serve select areas in your city. Enter your pincode during booking to check availability. We're expanding fast!" },
+      { q: "How does per-garment tracking work?", a: "When your clothes are picked up, each item gets a unique tag. You can see each garment's status — in wash, drying, ironing, packed, out for delivery — all in real time from your dashboard." },
+      { q: "What if a garment is damaged?", a: "We take full responsibility. File a claim in the app within 24 hours of delivery. Our team will review and compensate accordingly. We're fully insured." },
+      { q: "Can I reschedule a pickup?", a: "Yes! You can reschedule or cancel up to 2 hours before the pickup slot with no charges." },
+      { q: "What detergents do you use?", a: "We use eco-friendly, skin-safe premium detergents. If you have allergies or fabric preferences, you can mention them in your order notes." },
+      { q: "Do you offer subscriptions?", a: "Absolutely! Our Weekly (₹499) and Monthly (₹1,599) plans offer auto-scheduled pickups and save you up to 30% over pay-per-use pricing." },
+    ];
+
+    const container = document.getElementById('faqContainer');
+    faqs.forEach((faq, i) => {
+      const el = document.createElement('div');
+      el.className = 'glass rounded-2xl overflow-hidden reveal';
+      el.style.transitionDelay = `${i * 0.05}s`;
+      el.innerHTML = `
+        <button class="w-full flex items-center justify-between p-5 text-left" onclick="toggleFaq(this)">
+          <span class="font-medium text-sm">${faq.q}</span>
+          <span class="text-bee-400 text-xl transition-transform duration-300 flex-shrink-0">+</span>
+        </button>
+        <div class="faq-body hidden px-5 pb-5 text-white/50 text-sm leading-relaxed">${faq.a}</div>
+      `;
+      container.appendChild(el);
+    });
+
+    function toggleFaq(btn) {
+      const body = btn.nextElementSibling;
+      const icon = btn.querySelector('span:last-child');
+      const isOpen = !body.classList.contains('hidden');
+      document.querySelectorAll('.faq-body').forEach(b => b.classList.add('hidden'));
+      document.querySelectorAll('button span:last-child').forEach(i => { i.textContent = '+'; i.style.transform = 'rotate(0)'; });
+      if (!isOpen) {
+        body.classList.remove('hidden');
+        icon.textContent = '−';
+        icon.style.transform = 'rotate(180deg)';
+      }
+    }
+
+    // Mobile menu
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+    }, { threshold: 0.1 });
+    reveals.forEach(r => observer.observe(r));
+
+    // Toast
+    function showToast(msg, icon = '🎉') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      document.getElementById('toastIcon').textContent = icon;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 3500);
+    }
+
+    // Welcome toast
+    setTimeout(() => showToast('🐝 First pickup FREE for new users!', '🐝'), 2000);
+  </script>
+</body>
+</html>
